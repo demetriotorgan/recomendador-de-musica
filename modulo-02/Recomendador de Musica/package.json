@@ -1,0 +1,49 @@
+{
+  "name": "song-recommender-memory",
+  "version": "1.0.0",
+  "description": "Song recommender with LangGraph memory persistence",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f postgres",
+    "chat:erickwendel": "node --experimental-strip-types --env-file .env src/index.ts --user erickwendel",
+    "chat:ana": "node --experimental-strip-types --env-file .env src/index.ts --user ana",
+    "test": "node --experimental-strip-types --env-file .env --test tests/**/*.test.ts",
+    "test:dev": "node --experimental-strip-types --env-file .env --test --watch tests/chat.e2e.test.ts",
+    "langgraph:serve": "npx @langchain/langgraph-cli dev"
+  },
+  "keywords": [
+    "langchain",
+    "langgraph",
+    "memory",
+    "sqlite",
+    "song-recommender",
+    "openrouter"
+  ],
+  "author": "erickwendel",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=24.10.0"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.2",
+    "@langchain/langgraph": "^1.7.6",
+    "@langchain/langgraph-checkpoint-postgres": "^1.2.0",
+    "@langchain/langgraph-checkpoint-sqlite": "^1.0.1",
+    "@langchain/openai": "^1.0.0",
+    "better-sqlite3": "^11.10.0",
+    "knex": "^3.1.0",
+    "langchain": "^1.2.21",
+    "zod": "^4.0.0"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.6.2": true,
+    "better-sqlite3@11.10.0": true
+  }
+}
